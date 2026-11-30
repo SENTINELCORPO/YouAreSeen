@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YouAreSeen // Community Support Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050607;--panel:#0b0907;--ink:#e8e0d6;--dim:#9a8a7e;--teal:#3de0e8;--orange:#ff8a1f;--red:#ff8a1f;--amber:#ffc14a;--line:#3a2410;
+--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--head:'Barlow Condensed','Arial Narrow',sans-serif;
+box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--mono);min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;margin:0 0 .5em;letter-spacing:.01em}
+h1{font-size:clamp(2.6rem,9vw,5.2rem);color:var(--teal)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+h3{font-size:1.35rem;color:var(--orange)}
+p{max-width:68ch;margin:0 0 1em}
+.small{font-size:12px;color:var(--dim)}
+.box{border:1px solid var(--teal);background:var(--panel);padding:18px 20px;position:relative}
+.box.o{border-color:var(--orange)}
+.box::before{content:attr(data-t);position:absolute;top:-9px;left:12px;background:var(--bg);padding:0 8px;font-size:11px;color:var(--teal)}
+.box.o::before{color:var(--orange)}
+button,input,textarea{font:inherit;color:var(--ink)}
+.btn{background:transparent;border:1px solid var(--orange);color:var(--orange);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--orange);color:#000}
+.btn.t{border-color:var(--teal);color:var(--teal)}.btn.t:hover{background:var(--teal)}
+input,textarea{width:100%;background:#050a0c;border:1px solid var(--line);padding:10px 12px;margin:6px 0 14px}
+input:focus,textarea:focus{border-color:var(--teal);outline:none}
+/* login */
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+#gate .box{width:min(480px,100%)}
+#gate h1{font-size:3rem;margin-bottom:.1em}
+#boot{white-space:pre-wrap;color:var(--teal);font-size:13px;min-height:7em}
+.hide{display:none!important}
+/* site */
+header{border-bottom:1px solid var(--teal);background:var(--panel);position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
+.bar{display:flex;justify-content:space-between;gap:12px;padding:6px 20px;font-size:11px;color:var(--dim);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar b{color:var(--orange);font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:0;padding:0 12px}
+nav a{padding:10px 14px;color:var(--ink);text-decoration:none;font-size:13px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--teal)}
+nav a[aria-current=page]{color:var(--orange);border-bottom-color:var(--orange)}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin:30px 0}
+.hero{border-left:3px solid var(--orange);padding-left:20px;margin-bottom:34px}
+.quote{font-family:var(--head);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--orange);margin:.3em 0}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.files li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.red{color:var(--orange)}
+.org{display:flex;flex-direction:column;align-items:center;gap:0;margin:34px 0 10px}
+.org .lead{width:min(380px,100%);text-align:center}
+.org .stem{width:1px;height:26px;background:var(--teal)}
+.org .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px;width:100%;border-top:1px solid var(--teal);padding-top:26px;position:relative}
+.org .row .box{padding-top:22px}
+.role{color:var(--dim);font-size:12px;margin:0 0 6px}
+.cols{columns:2 200px;column-gap:30px}
+.cols li{break-inside:avoid}
+.vault{min-height:66vh;display:grid;place-items:center;text-align:center}
+.vframe{border:1px solid #4a2c0a;background:#000;padding:44px 30px;width:min(420px,100%)}
+.vtitle{font-family:var(--head);font-size:2.8rem;color:#c46a14;letter-spacing:.3em;margin-bottom:26px}
+#vpass{text-align:center;letter-spacing:.5em;background:#000;border-color:#4a2c0a;margin-bottom:8px}
+#verr{min-height:1.6em;font-size:12px;margin:0}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;max-width:calc(100% - 32px);background:#000;border:1px solid var(--orange);color:var(--orange);padding:14px 40px 14px 18px;font-size:13px;letter-spacing:.04em;box-shadow:0 0 24px rgba(255,138,31,.25)}
+#toast button{position:absolute;top:2px;right:6px;background:none;border:0;color:var(--orange);cursor:pointer;font-size:18px}
+#toast small{display:block;color:var(--dim);font-size:10px;margin-bottom:4px}
+.sitem{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed var(--line);padding:11px 0;cursor:pointer;color:var(--ink)}
+.sitem:hover,.sitem[aria-pressed=true]{color:var(--teal)}
+.sitem small{display:block;color:var(--dim);font-size:11px}
+#sbody{white-space:pre-wrap;border:1px solid var(--orange);background:#050a0c;padding:18px 20px;margin-top:22px;min-height:6em}
+#sbody .nt{color:var(--orange)}
+#slist{max-height:300px;overflow-y:auto;border:1px solid var(--line);padding:0 16px;background:#070d10;scrollbar-width:thin;scrollbar-color:var(--teal) #070d10}
+#slist::-webkit-scrollbar{width:8px}#slist::-webkit-scrollbar-thumb{background:var(--teal)}
+#sbody{max-height:60vh;overflow-y:auto}
+#sbody form div{margin-bottom:8px}
+#sbody input{max-width:260px;letter-spacing:.4em}
+details{border-bottom:1px dashed var(--line);padding:10px 0}
+summary{cursor:pointer;color:var(--teal)}
+details p{margin:10px 0 0}
+h2.sec{margin-top:40px}
+#igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.icard{background:#050a0c;border:1px solid var(--line);padding:6px;cursor:pointer;color:var(--dim);font:inherit;font-size:11px;text-align:center}
+.icard:hover,.icard[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.icard img{width:100%;height:110px;object-fit:cover;display:block;margin-bottom:4px}
+.ilock{height:110px;display:grid;place-items:center;color:#c46a14;letter-spacing:.25em;margin-bottom:4px}
+#ibody{border:1px solid var(--orange);background:#050a0c;padding:18px 20px;margin-top:22px}
+#ibody img{max-width:100%;display:block;margin-bottom:14px}
+#ppanel{margin:26px 0 8px}
+/* ---- polish: holographic HUD ---- */
+body{background:radial-gradient(ellipse at 15% -10%,rgba(255,138,31,.14),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(61,224,232,.08),transparent 50%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+h1{color:var(--red);text-shadow:0 0 22px rgba(255,138,31,.55),2px 0 rgba(61,224,232,.45),-2px 0 rgba(255,138,31,.35)}
+h2{color:#fff;text-shadow:0 0 14px rgba(255,138,31,.35)}
+h2::before{content:"// ";color:var(--red)}
+h3{color:var(--red)}
+.quote{text-shadow:0 0 16px rgba(255,138,31,.4)}
+.hero{border-left:3px solid var(--red);box-shadow:-10px 0 26px -14px rgba(255,138,31,.7)}
+.box{--c:var(--red);border:1px solid rgba(255,138,31,.3);padding-top:28px;background:linear-gradient(var(--c),var(--c)) 0 0/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/2px 16px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/2px 16px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/2px 16px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/2px 16px no-repeat,linear-gradient(180deg,rgba(255,138,31,.09),rgba(255,138,31,.02)),#0a0806;box-shadow:0 0 24px rgba(255,138,31,.14),inset 0 0 28px rgba(255,138,31,.05)}
+.box.o{--c:var(--amber);border-color:rgba(255,193,74,.32)}
+.box::before{color:var(--c);top:8px;left:16px;background:none;padding:0;letter-spacing:.16em}
+.box:hover{box-shadow:0 0 30px rgba(255,138,31,.24),inset 0 0 28px rgba(255,138,31,.08)}
+header{background:rgba(9,5,6,.94);border-bottom:1px solid var(--red);box-shadow:0 4px 26px rgba(255,138,31,.22);backdrop-filter:blur(4px)}
+.bar b{color:var(--teal)}
+nav a{letter-spacing:.08em}
+nav a:hover{color:#fff;background:rgba(255,138,31,.1)}
+nav a[aria-current=page]{color:#fff;background:rgba(255,138,31,.2);border-bottom-color:var(--red)}
+.btn{background:rgba(255,138,31,.08);border-color:var(--red);color:var(--red);letter-spacing:.08em;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.btn:hover{background:var(--red);color:#000}
+.btn.t{border-color:var(--teal);color:var(--teal);background:rgba(61,224,232,.07)}
+.btn.t:hover{background:var(--teal);color:#000}
+input,textarea{background:#080705;border:1px solid rgba(255,138,31,.35)}
+input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 14px rgba(61,224,232,.25)}
+.tbl td,.tbl th{border-color:rgba(255,138,31,.28)}
+.tbl th{color:var(--teal);background:rgba(61,224,232,.05)}
+ul.clean li{border-bottom:1px dashed rgba(255,138,31,.25)}
+#slist,#sbody,#ibody,.icard{background:#080705}
+#slist{border-color:rgba(255,138,31,.3)}
+#log{color:var(--teal);opacity:.75}
+.strip{display:none;position:fixed;top:110px;bottom:0;width:120px;overflow:hidden;pointer-events:none;font-size:10px;line-height:1.55;opacity:.3;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.strip pre{margin:0;font:inherit}
+#stripL{left:10px;color:var(--teal)}
+#stripR{right:10px;color:var(--red);text-align:right}
+@media(min-width:1300px){.strip{display:block}}
+.verse{min-height:62vh;display:grid;place-content:center;text-align:center;max-width:720px;margin:0 auto}
+.verse p:first-child{font-family:var(--head);font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.25;color:#f1e6d8;text-shadow:0 0 24px rgba(255,138,31,.35);max-width:none}
+.lion{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-shadow:inherit}
+.lion:hover,.lion:focus-visible{color:var(--orange);text-shadow:0 0 18px var(--orange)}
+.cwrap{display:grid;grid-template-columns:240px 1fr;gap:26px;margin:20px 0}
+@media(max-width:720px){.cwrap{grid-template-columns:1fr}}
+#clist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed var(--line);color:var(--ink);padding:9px 0;cursor:pointer;font:inherit}
+#clist button:hover,#clist button[aria-pressed=true]{color:var(--teal)}
+#cmsgs{height:340px;overflow-y:auto;border:1px solid var(--line);background:#080705;padding:12px;margin:10px 0}
+#cmsgs div{margin-bottom:8px;word-break:break-word}
+#csend{display:flex;gap:10px}
+#csend input{margin:0}
+#cnewform input{margin-bottom:8px}
+.sw{display:inline-block;width:30px;height:30px;border:2px solid transparent;margin:4px 6px 4px 0;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{border-color:#fff}
+.linkbtn{background:none;border:0;color:var(--teal);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+@media(prefers-reduced-motion:no-preference){
+[data-view]:not(.hide){animation:vin .4s ease both}@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+.strip pre{animation:drift 120s linear infinite}@keyframes drift{to{transform:translateY(-50%)}}
+h1{animation:flick 7s infinite}@keyframes flick{0%,94%,100%{opacity:1}95%{opacity:.65}96%{opacity:1}97%{opacity:.45}}}
+.msg{border-left:2px solid var(--teal);padding:4px 0 4px 14px;margin:0 0 16px}
+footer{max-width:1000px;margin:20px auto 0;padding:16px 20px 40px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
+#log{margin-top:8px;max-height:7.5em;overflow:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl td,.tbl th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{color:var(--teal);font-weight:500}
+@media(prefers-reduced-motion:no-preference){.cur::after{content:"_";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN GATE: no email, no password -->
+<div id="gate">
+  <div class="box" data-t="VISITOR ACCESS">
+    <h1>YouAreSeen</h1>
+    <p class="small">Community Support Network</p>
+    <div id="boot" aria-live="polite"></div>
+    <form id="login" class="hide" autocomplete="off">
+      <label for="alias">Name to show on this visit</label>
+      <input id="alias" maxlength="24" placeholder="Any name, or leave blank">
+      <p class="small">No email. No password. We do not ask who you were.</p>
+      <button class="btn" type="submit">Sign in</button>
+      <button class="btn t" type="button" id="guest">Continue as guest</button>
+    </form>
+  </div>
+</div>
+
+<div id="site" class="hide">
+<div class="strip" id="stripL" aria-hidden="true"><pre></pre></div>
+<div class="strip" id="stripR" aria-hidden="true"><pre></pre></div>
+<header>
+  <div class="bar"><span>YOUARESEEN.ARG // <span id="net">CONNECTING</span> &nbsp;|&nbsp; VISITORS ONLINE: <b id="online">–</b></span><span>USER: <b id="who">guest</b> &nbsp;|&nbsp; <span id="clock"></span></span></div>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">HOME</a><a href="#about">ABOUT US</a><a href="#mission">OUR MISSION</a><a href="#help">GET HELP</a><a href="#community">COMMUNITY</a><a href="#resources">RESOURCES</a><a href="#contact">CONTACT</a><a href="#archives" id="arclink" class="hide">ARCHIVES</a><a href="#peter" id="petlink" class="hide">1 PETER 5:8</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" data-view="">
+  <div class="hero">
+    <p class="small">COMMUNITY SUPPORT NETWORK</p>
+    <h1>YOU ARE SEEN.</h1>
+    <h2>You are not alone.</h2>
+    <p>No matter what you've been through, no matter how lost you might feel, your story still matters. There is always someone willing to listen, and it's never too late to change.</p>
+    <a class="btn" href="#mission">DISCOVER OUR MISSION →</a>
+  </div>
+  <div class="box" data-t="VISITOR RECORD" style="margin-bottom:34px">
+    <table class="tbl">
+      <tbody><tr><th>NAME</th><td id="vr-name"></td><th>SESSION</th><td id="vr-id"></td></tr>
+      <tr><th>ARRIVED</th><td id="vr-time"></td><th>STATUS</th><td class="red">SEEN</td></tr>
+    </tbody></table>
+  </div>
+  <p>Life doesn't always go the way we imagined. Sometimes we lose ourselves, lose the people we love, or find ourselves somewhere we never expected to be. But your story isn't over. You deserve to be heard, understood, and given another chance.</p>
+  <div class="box o" data-t="A MESSAGE FROM OUR COMMUNITY">
+    <div class="quote">"Your past does not define your future."</div>
+    <p style="margin:0">Everyone deserves understanding, support, and another chance.</p>
+  </div>
+  <div class="grid">
+    <div class="box" data-t="ANNOUNCEMENT"><h3>Open listening hours</h3><p>Walk-in conversations every evening at the community hall. Nobody asks for papers.</p></div>
+    <div class="box" data-t="ANNOUNCEMENT"><h3>Second Chances Fund</h3><p>Small grants for housing deposits, identification, and retraining. Applications open year-round.</p></div>
+    <div class="box" data-t="NOTICE"><h3>Network maintenance</h3><p>Some archive panels may load slowly. Legacy systems are being retired in stages.</p></div>
+  </div>
+  <ul class="clean">
+    <li>"You don't have to face everything alone."</li>
+    <li>"Your struggles do not make you any less deserving of kindness."</li>
+    <li>"Every person deserves a second chance."</li>
+    <li>"A new beginning is always possible."</li>
+    <li>"You are more than the things you've been through."</li>
+  </ul>
+  <h2 class="sec">How it works</h2>
+  <div class="grid">
+    <div class="box" data-t="01 ARRIVE"><p style="margin:0">Come to the community hall or write to us. There is no appointment and no paperwork on your first visit.</p></div>
+    <div class="box" data-t="02 TALK"><p style="margin:0">A volunteer sits with you for as long as you like. You decide what to share and what to keep.</p></div>
+    <div class="box" data-t="03 PLAN"><p style="margin:0">When you are ready, we help with food, housing, documents, and work, one step at a time.</p></div>
+  </div>
+  <h2 class="sec">By the numbers</h2>
+  <table class="tbl">
+    <tbody><tr><th>Measure</th><th>To date</th></tr>
+    <tr><td>People supported</td><td>1,284</td></tr>
+    <tr><td>Active volunteers</td><td>63</td></tr>
+    <tr><td>Meals shared</td><td>41,900</td></tr>
+    <tr><td>Visitors who returned</td><td>100%</td></tr>
+    <tr><td>Visitors who left the programme</td><td class="red">NOT RECORDED</td></tr>
+  </tbody></table>
+</section>
+
+<section id="about" data-view="" class="hide">
+  <h2>About us</h2>
+  <p>YouAreSeen began as a handful of volunteers sharing food and conversation under a city overpass. Over time it grew into a support network for people who feel isolated, misunderstood, abandoned, or lost.</p>
+  <table class="tbl"><tbody><tr><th>What we believe</th><th>How we work</th></tr>
+  <tr><td>Everyone deserves understanding, support, and another chance.</td><td>Listening first. Plans second. Always at the person's own pace.</td></tr>
+  <tr><td>Nobody is defined by their worst year.</td><td>Peer volunteers, quiet rooms, and open doors.</td></tr>
+  <tr><td>Being seen is the first step to starting again.</td><td>We keep records so no one has to repeat their story twice.</td></tr></tbody></table>
+  <h2 class="sec">Our history</h2>
+  <table class="tbl">
+    <tbody><tr><th>Year</th><th>Milestone</th></tr>
+    <tr><td>20██</td><td>A few volunteers begin sharing meals and conversation under a city overpass.</td></tr>
+    <tr><td>20██</td><td>The community hall opens and daily listening hours begin.</td></tr>
+    <tr><td>20██</td><td>The Second Chances Fund launches with help from our founding donors.</td></tr>
+    <tr><td>20██</td><td>Records move to a shared archive so that no one has to repeat their story.</td></tr>
+    <tr><td>20██</td><td class="red">[ENTRY REMOVED]</td></tr>
+  </tbody></table>
+  <h2 class="sec">Our values</h2>
+  <ul class="clean">
+    <li><b>Listening before advice.</b> We ask what you need before we suggest anything.</li>
+    <li><b>Dignity without conditions.</b> Support is never a reward for good behaviour.</li>
+    <li><b>Patience.</b> Rebuilding a life takes the time it takes.</li>
+    <li><b>Continuity.</b> Whoever you speak to will know your story, so you do not have to retell it.</li>
+  </ul>
+  <h2 style="margin-top:40px">Community structure</h2>
+  <p>A small leadership team keeps the network running. Every volunteer reports to an assistant lead, and every assistant lead reports to the lead.</p>
+  <div class="org">
+    <div class="box o lead" data-t="LEAD"><h3 style="margin:0" id="leo">Leonidas V. Garcia</h3><p class="role" style="margin:4px auto 0">Community Lead. Sets direction, speaks for the network, and meets every new volunteer.</p></div>
+    <div class="stem"></div>
+    <div class="row">
+      <div class="box" data-t="ASSISTANT LEAD"><h3 style="margin:0" id="domoe">Domoe S. Furlong</h3><p class="role">Operations and volunteers</p><p class="small" style="margin:0">Schedules, training, and the community hall.</p></div>
+      <div class="box" data-t="ASSISTANT LEAD"><h3 style="margin:0">Alyssa S. Furlong</h3><p class="role">Outreach and listening hours</p><p class="small" style="margin:0">First contact with new visitors.</p></div>
+      <div class="box" data-t="ASSISTANT LEAD"><h3 style="margin:0">Gohan G. Giray</h3><p class="role">Resources and referrals</p><p class="small" style="margin:0">Food, shelter, documents, and partner kitchens.</p></div>
+      <div class="box" data-t="ASSISTANT LEAD"><h3 style="margin:0">Dessa M. Edusa</h3><p class="role">Counselling and records</p><p class="small" style="margin:0">Peer counsellors and follow-up notes.</p></div>
+    </div>
+  </div>
+  <p class="small">Founded: [DATE UNAVAILABLE] &nbsp; Founders: 5 of 14 listed.</p>
+
+  <h2 style="margin-top:40px">Our supporters</h2>
+  <p>The network is funded by people who believe in second chances. Thank you.</p>
+  <div class="box" data-t="FOUNDING DONORS">
+    <ul class="clean cols">
+      <li>Marcus T. Hale</li><li>Elena R. Voss</li><li>Tobias K. Okafor</li><li>Priya N. Raman</li><li>Harlan J. Whitcombe</li><li>Mei-Lin Zhao</li><li>Rafael D. Montoya</li><li>Ingrid S. Larsen</li><li>Samuel B. Adeyemi</li><li>Clara E. Dunmore</li><li class="red">[NAME WITHHELD]</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mission" data-view="" class="hide">
+  <h2>Our mission</h2>
+  <p>To help people rebuild their lives and find support, without judgment and without conditions.</p>
+  <div class="grid">
+    <div class="box" data-t="01 CONNECT"><p style="margin:0">Match each person with a volunteer who will listen.</p></div>
+    <div class="box" data-t="02 STABILISE"><p style="margin:0">Help with food, shelter, documents, and medical referrals.</p></div>
+    <div class="box" data-t="03 REBUILD"><p style="margin:0">Training, work placement, and long-term follow-up.</p></div>
+  </div>
+  <h2 class="sec">What we offer</h2>
+  <table class="tbl">
+    <tbody><tr><th>Service</th><th>Details</th></tr>
+    <tr><td>Listening hours</td><td>Daily conversations at the community hall with trained peer volunteers.</td></tr>
+    <tr><td>Referral slips</td><td>Accepted at all partner kitchens, shelters, and clinics.</td></tr>
+    <tr><td>Second Chances Fund</td><td>Small grants for housing deposits, identification, and retraining.</td></tr>
+    <tr><td>Peer counselling</td><td>Free sessions with no intake interview.</td></tr>
+    <tr><td>Follow-up</td><td>A volunteer checks in with you after you leave, for as long as you want.</td></tr>
+  </tbody></table>
+  <h2 class="sec">How we measure success</h2>
+  <p>We do not count how many people we processed. We ask whether someone has a roof, a document, a meal, and a person to call. When all four are true, we consider that a good day. We keep a careful record of every person we meet so that care is never interrupted.</p>
+</section>
+
+<section id="help" data-view="" class="hide">
+  <h2>Get help</h2>
+  <p>Reaching out is hard. Pick whichever feels easiest.</p>
+  <div class="grid">
+    <div class="box o" data-t="TALK"><h3>Speak to a volunteer</h3><p>Community hall, open every evening. Or leave a message on the Contact page and we will find you.</p></div>
+    <div class="box o" data-t="ESSENTIALS"><h3>Food, shelter, documents</h3><p>Ask any volunteer for a referral slip. It works at all partner kitchens.</p></div>
+    <div class="box o" data-t="WELLBEING"><h3>Counselling</h3><p>Free sessions with peer counsellors. No intake interview.</p></div>
+  </div>
+  <p class="small">If you are in immediate danger, contact local emergency services.</p>
+  <h2 class="sec">Your first visit</h2>
+  <ul class="clean">
+    <li>You can come at any hour the hall is open. Nobody will ask why you are there.</li>
+    <li>You sign in with any name you like. A first name, a nickname, or none at all.</li>
+    <li>Someone will offer you tea or a meal. You do not have to accept, and you do not have to talk.</li>
+    <li>If you want to be matched with a volunteer, we will do that. If not, you are welcome to sit quietly.</li>
+  </ul>
+  <h2 class="sec">Questions people ask</h2>
+  <details><summary>Do I need to give my real name?</summary><p>No. Use whatever name you are comfortable with.</p></details>
+  <details><summary>Will I be asked about my past?</summary><p>Only if you want to talk about it. We listen first.</p></details>
+  <details><summary>Does it cost anything?</summary><p>Nothing. Everything we offer is free and always will be.</p></details>
+  <details><summary>Can I bring someone with me?</summary><p>Yes. Friends and family are welcome in the hall.</p></details>
+  <details><summary>Can I stop at any time?</summary><p>Of course. You are free to leave whenever you wish.</p></details>
+</section>
+
+<section id="community" data-view="" class="hide">
+  <h2>Community</h2>
+  <div id="msgs">
+    <div class="msg">"I walked in expecting questions. Nobody asked me anything. They just made tea."<div class="small">// member since 2021</div></div>
+    <div class="msg">"Six months ago I had no ID. Last week I signed a lease."<div class="small">// anonymous</div></div>
+    <div class="msg">"They remembered my name before I told them."<div class="small">// anonymous</div></div>
+  </div>
+  <h2 class="sec">Gatherings</h2>
+  <table class="tbl">
+    <tbody><tr><th>When</th><th>What</th></tr>
+    <tr><td>Every evening, 19:00</td><td>Listening hour in Hall B. Come and talk, or just sit.</td></tr>
+    <tr><td>Wednesday</td><td>Supper circle. A shared meal cooked by members.</td></tr>
+    <tr><td>Saturday</td><td>Skills workshop: CVs, repairs, basic bookkeeping.</td></tr>
+    <tr><td>Sunday</td><td>Quiet hour. No talking required.</td></tr>
+  </tbody></table>
+  <h2 class="sec">Community guidelines</h2>
+  <p>Be kind. Do not share anyone else's story without their permission. Everyone here is doing their best with what they have.</p>
+  <div class="box" data-t="LEAVE A MESSAGE">
+    <form id="mform">
+      <label for="mtext">Share something encouraging with others</label>
+      <textarea id="mtext" rows="3" maxlength="240"></textarea>
+      <button class="btn" type="submit">Post message</button>
+    </form>
+  </div>
+</section>
+
+<section id="resources" data-view="" class="hide">
+  <h2>Resources</h2>
+  <div class="grid">
+    <div class="box" data-t="ARTICLES"><ul class="clean">
+      <li>Starting again without a plan</li><li>How to ask for help</li><li>Talking to people who hurt you</li></ul></div>
+    <div class="box" data-t="DOWNLOADS"><ul class="clean files">
+      <li><span>starter_guide.pdf</span><span class="small">2.1 MB</span></li>
+      <li><span>referral_slip.pdf</span><span class="small">88 KB</span></li>
+      <li><span>volunteer_handbook_v3.pdf</span><span class="small">4.4 MB</span></li></ul></div>
+  </div>
+  <div class="box o" data-t="ARCHIVE /intranet/legacy/">
+    <ul class="clean files">
+      <li><span>/intake_2019_A.log</span><span class="small">read only</span></li>
+      <li><span>/intake_2019_B.log</span><span class="small">read only</span></li>
+      <li><span>/visitor_index.db</span><span class="red">ACCESS RESTRICTED</span></li>
+      <li><span>/follow_up_notes/</span><span class="red">NOT FOUND</span></li>
+    </ul>
+    <p class="small" style="margin:10px 0 0">Archive entries are retained for continuity of care.</p>
+  </div>
+  <h2 class="sec">Partner organisations</h2>
+  <ul class="clean">
+    <li><b>Harbor Kitchen Collective.</b> Hot meals, no questions asked.</li>
+    <li><b>Lantern Housing Trust.</b> Short-stay rooms and deposit support.</li>
+    <li><b>Open Door Legal Aid.</b> Help replacing lost identification and documents.</li>
+    <li><b>Second Hand Tools Co-op.</b> Equipment for people returning to work.</li>
+  </ul>
+  <h2 class="sec">Reading list</h2>
+  <p>Short, honest pieces written by our members. New ones are added each month.</p>
+</section>
+
+<section id="contact" data-view="" class="hide">
+  <h2>Contact</h2>
+  <p>Write to us. A person reads every message.</p>
+  <div class="box" data-t="INQUIRY">
+    <form id="cform">
+      <label for="cmsg">Your message</label>
+      <textarea id="cmsg" rows="4" required="" maxlength="1000"></textarea>
+      <label for="cway">How should we reach you? (optional)</label>
+      <input id="cway" maxlength="120" placeholder="A place, a time, a name. Whatever feels safe.">
+      <p class="small">Messages are kept in our archive, where others may read them. Do not write your real name, number or address.</p>
+      <button class="btn" type="submit">Send message</button>
+      <p id="cdone" class="hide" style="margin:14px 0 0;color:var(--teal)"></p>
+    </form>
+  </div>
+  <h2 class="sec">Opening hours</h2>
+  <table class="tbl">
+    <tbody><tr><th>Service</th><th>Hours</th></tr>
+    <tr><td>Community hall</td><td>17:00 to 23:00, daily</td></tr>
+    <tr><td>Listening hour</td><td>19:00, daily</td></tr>
+    <tr><td>Referral desk</td><td>09:00 to 17:00, Monday to Saturday</td></tr>
+    <tr><td>Night hours</td><td class="red">BY INVITATION</td></tr>
+  </tbody></table>
+  <h2 class="sec">What happens to your message</h2>
+  <p>A volunteer reads it within two days. If you leave a way to reach you, someone will respond. If you leave nothing, we will keep your message safe in case you come to the hall.</p>
+  <p class="small" style="margin-top:14px">Community hall: address given on request. Open daily.</p>
+</section>
+<section id="peter" data-view="" class="hide">
+  <div id="verse" class="verse">
+    <p>Be alert and of sober mind. Your enemy the devil prowls around like a roaring <button type="button" id="lion" class="lion">lion</button> looking for someone to devour.</p>
+    <p class="small">1 PETER 5:8</p>
+  </div>
+  <div id="chat" class="hide">
+    <h2>Open channel</h2>
+    <p class="small">This channel is not private. Anyone who finds this page can read and write here.</p>
+    <div id="cprof" class="box" data-t="IDENTIFY">
+      <form id="cprofform" autocomplete="off">
+        <p style="margin:0 0 10px">You will appear as <b id="cvname"></b>.</p>
+        <div class="small">Name colour</div>
+        <div id="cswatch" role="group" aria-label="Name colour" style="margin-bottom:14px"></div>
+        <button class="btn" type="submit">ENTER</button>
+      </form>
+    </div>
+    <div id="cmain" class="hide">
+      <div class="cwrap">
+        <div class="box" data-t="CHATS">
+          <form id="cnewform" autocomplete="off">
+            <input id="cnewname" maxlength="40" placeholder="Name a new chat" aria-label="New chat name">
+            <button class="btn" type="submit">NEW CHAT</button>
+          </form>
+          <div id="clist" style="margin-top:14px"></div>
+        </div>
+        <div class="box o" data-t="MESSAGES">
+          <div id="ctitle" class="small">Select or start a chat.</div>
+          <div id="cmsgs" aria-live="polite"></div>
+          <form id="csend" class="hide" autocomplete="off"><input id="ctext" maxlength="400" placeholder="Say something" aria-label="Message"><button class="btn" type="submit">SEND</button></form>
+        </div>
+      </div>
+      <p id="cmode" class="small red hide"></p>
+      <p class="small">You are <b id="cme"></b>. <button type="button" class="linkbtn" id="cchange">Change colour</button></p>
+    </div>
+  </div>
+</section>
+<section id="archives" data-view="" class="hide">
+  <div id="vlock" class="vault">
+    <div class="vframe">
+      <div class="vtitle cur">RESTRICTED</div>
+      <form id="vform" autocomplete="off">
+        <label for="vpass" class="small">AUTHORIZATION</label>
+        <input id="vpass" type="password" maxlength="16" autocomplete="off">
+        <p id="verr" class="red" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div id="vopen" class="hide">
+    <h2>Archives</h2>
+    <p style="margin:0 0 18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn t" type="button" id="msgbtn">MESSAGES</button><button class="btn t" type="button" id="sesbtn">ARCHIVED SESSIONS</button><button class="btn t" type="button" id="imgbtn">ARCHIVED IMAGES</button></p>
+    <div id="vmain">
+    <p class="small">Contact messages received by the network, newest first.</p>
+    <div id="vlist"></div>
+    </div>
+    <div id="slib" class="hide">
+      <p class="small">Recorded sessions, discussions and staff notes. Select an entry to read it.</p>
+      <div id="slist"></div>
+      <div id="sbody" aria-live="polite">Select a session.</div>
+    </div>
+    <div id="ilib" class="hide">
+      <p class="small">Archived images. Select a thumbnail to view it.</p>
+      <div id="igrid"></div>
+      <div id="ibody" class="hide" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  YOUARESEEN.ARG // COMMUNITY SUPPORT NETWORK // ACTIVITY, ALL VISITORS
+  <div id="log" aria-hidden="true"></div>
+</footer>
+</div>
+
+<!-- ARCHIVED IMAGES: upload each image to Neocities (e.g. a folder named archive) and add one line per image.
+     Example: [{"img":"archive/img001.jpg","d":"Description here","p":"","ts":"2026-11-30"},
+               {"img":"archive/img002.jpg","d":"Locked one","p":"PASSWORD","ts":"2026-11-30"}]
+     ARCHIVED SESSIONS: add entries to the "sdata" list below in the same format as the ones already there. -->
+<script type="application/json" id="lore">[]</script>
+<script type="application/json" id="sdata">[{"id":"1796015147564","t":"DESSA","w":"02:34 AM","b":"--] Dessa\n\n\" I sometimes think of... What I could do with my life. \"","p":"DESSA","x":1,"ts":"2026-11-30"},{"id":"1796016253441","t":"DOE // EXPEDITION RECOVERY REPORT // DAY 5","w":"05:23 AM","b":"Good day, sir.\n\nDaily data check-up accomplishment update as of January 15.  7 AM.\n\nName: Samson G. Olruf\nPosition: Head of Research\nSubject name: \"PAT-Doe\"\nSPI: Expeditioner, h2\n\nSubject Data:\n\nName: Domoe S. Furlong\nAge: 19 \nSex: Male\nBody: Lean\nBody tempt.: 101.4°F\nPulse rate: 40-70 BPM\nBlood Pressure: 128 mmHg\nDiet: Arborvitae and fungi\n\nLaboratory results:\n\nWBC: 8.6 K/µL\nPlatelets: 286 K/µL\nHemoglobin: 12.1 g/dL\nSodium: 143 mmol/L\nPotassium: 5.1 mmol/L\nCalcium: 10.2 mg/dL\nUrea: 24 mg/dL\nCreatinine: 1.6 mg/dL\nAST: 96 U/L\nALT: 38 U/L\nGlucose: 71 mg/dL","p":"SAMSON","x":1,"ts":"2026-11-30"},{"id":"1796016372138","t":"DOE // EXPEDITIONER // NOTE","w":"RECOVERED","b":"SUBJ-Doe has been neutralized and had underwent dessication. Expected inauguration on Eretsu-9 proximal to Nezatya after SUBJ-Alice.","p":"SAMSON","x":1,"ts":"2026-11-30"}]</script>
+<div id="toast" class="hide" role="alert"><small>SYSTEM NOTICE</small><span id="ttext"></span><button type="button" id="tclose" aria-label="Dismiss">×</button></div>
+<!-- if you are reading this, you are seen. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ================= SETUP: paste your Firebase details here ================= */
+var FIREBASE_CONFIG={
+  apiKey:"AIzaSyBYfHQ9PcfN5FlzfAefdTz3dJBZFSwRdJI",
+  authDomain:"youareseen-59f71.firebaseapp.com",
+  databaseURL:"https://youareseen-59f71-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"youareseen-59f71"
+};
+/* Free Neocities accounts block normal live connections to other sites.
+   true  = use Firebase's slower "long polling" mode, which free accounts allow.
+   false = normal fast mode (use this if you have Neocities Supporter).        */
+var FREE_NEOCITIES=false;
+/* ========================================================================== */
+</script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var arcT,toastT,alias="guest";
+
+  // anonymous visitor tag, e.g. V-A3F2. Random, stays on this device only.
+  var vid=null;try{vid=localStorage.getItem("yas_vid")}catch(e){}
+  if(!/^V-[0-9A-F]{4}$/.test(vid||"")){vid="V-"+(65536+Math.floor(Math.random()*65536)).toString(16).slice(1).toUpperCase();try{localStorage.setItem("yas_vid",vid)}catch(e){}}
+  var VNAME="Visitor "+vid;
+  var tabKey=vid+"-"+Math.random().toString(36).slice(2,8);
+
+  // ---- live connection (Firebase Realtime Database) ----
+  var RT=null,TS=null,online=false;
+  try{
+    if(window.firebase&&firebase.database&&FIREBASE_CONFIG.databaseURL.indexOf("PASTE_")<0){
+      if(FREE_NEOCITIES&&firebase.database.INTERNAL&&firebase.database.INTERNAL.forceLongPolling)firebase.database.INTERNAL.forceLongPolling();
+      firebase.initializeApp(FIREBASE_CONFIG);RT=firebase.database();TS=firebase.database.ServerValue.TIMESTAMP;
+    }
+  }catch(e){RT=null}
+  function setNet(t,on){
+    var n=$("#net");n.textContent=t;n.style.color=on?"var(--teal)":"var(--orange)";
+    var c=$("#cmode");
+    if(on){c.classList.add("hide")}
+    else if(t==="OFFLINE"){c.textContent=RT?"NO SIGNAL. Messages you send will go out when the connection returns.":"OFFLINE. The shared channel is not set up, so messages stay in this tab only.";c.classList.remove("hide")}
+  }
+  function ts2(v){return typeof v==="number"?v:Date.now()}
+
+  // boot sequence
+  var lines=["> connecting to community network ...","> public access: OPEN","> credentials required: NONE","> session "+vid+" assigned","> you will be known as "+VNAME,"> we see you."];
+  var b=$("#boot"),i=0;
+  (function step(){ if(i<lines.length){b.textContent+=(i?"\n":"")+lines[i++];setTimeout(step,420)} else {$("#login").classList.remove("hide");$("#alias").focus()} })();
+
+  function fillStrips(){
+    var h=function(n){var s="";for(var k=0;k<n;k++)s+=Math.floor(Math.random()*16).toString(16).toUpperCase();return s};
+    ["#stripL pre","#stripR pre"].forEach(function(sel){var r="";for(var i=0;i<70;i++)r+=h(4)+" "+h(4)+" "+h(2)+"  "+h(6)+"\n";$(sel).textContent=r+r});
+  }
+  function enter(name){
+    alias=(name||"").trim().replace(/[<>]/g,"")||"guest";
+    $("#who").textContent=alias+" ("+vid+")";
+    $("#vr-name").textContent=alias;$("#vr-id").textContent=vid;$("#vr-time").textContent=new Date().toTimeString().slice(0,8);fillStrips();
+    $("#gate").classList.add("hide");$("#site").classList.remove("hide");
+    try{sessionStorage.setItem("yas2_alias",alias)}catch(e){}
+    addLog("session opened");
+    route();
+  }
+
+  // shared activity feed (footer log). Typed names are never sent, only the V- tag.
+  function line(t,v,txt){
+    var l=$("#log"),p=document.createElement("div");
+    p.textContent="["+new Date(t).toTimeString().slice(0,8)+"] "+v+" "+txt;
+    if(v===vid)p.style.opacity=".55";
+    l.appendChild(p);while(l.children.length>60)l.removeChild(l.firstChild);l.scrollTop=l.scrollHeight;
+  }
+  function addLog(t){
+    if(RT){RT.ref("feed").push({v:vid,t:String(t).slice(0,80),ts:TS}).catch(function(){})}
+    else line(Date.now(),vid,t);
+  }
+  if(RT){
+    RT.ref("feed").limitToLast(40).on("child_added",function(s){var v=s.val()||{};line(ts2(v.ts),String(v.v||"V-????"),String(v.t||""))},function(){});
+    // visitors online
+    var pref=RT.ref("presence/"+tabKey);
+    RT.ref(".info/connected").on("value",function(s){
+      online=!!s.val();setNet(online?"LIVE":"CONNECTING",online);
+      if(online){pref.onDisconnect().remove();pref.set({ts:TS}).catch(function(){})}
+    });
+    RT.ref("presence").on("value",function(s){var u={};s.forEach(function(c){u[c.key.slice(0,6)]=1});$("#online").textContent=Object.keys(u).length},function(){});
+    setTimeout(function(){if(!online)setNet("OFFLINE",false)},15000);
+  }
+  else setTimeout(function(){setNet("OFFLINE",false)},0);
+
+  $("#login").addEventListener("submit",function(e){e.preventDefault();enter($("#alias").value)});
+  $("#guest").addEventListener("click",function(){enter("")});
+  try{var s=sessionStorage.getItem("yas2_alias"); if(s){lines=[];i=99;enter(s==="guest"?"":s)}}catch(e){}
+
+  // routing (plain #name hashes)
+  var views=["home","about","mission","help","community","resources","contact","archives","peter"];
+  function route(){
+    var h=(location.hash||"#home").slice(1); if(views.indexOf(h)<0||(h==="archives"&&$("#arclink").classList.contains("hide"))||(h==="peter"&&$("#petlink").classList.contains("hide")))h="home";
+    document.querySelectorAll("[data-view]").forEach(function(v){v.classList.toggle("hide",v.id!==h)});
+    document.querySelectorAll("#nav a").forEach(function(a){a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+    if(!$("#site").classList.contains("hide")){addLog("viewed /"+h);window.scrollTo(0,0)}
+    clearTimeout(arcT);if(h==="archives")arcT=setTimeout(function(){notify("Leonidas Knows You’re On Here.");addLog("lead notified of archive session")},45000);
+  }
+  window.addEventListener("hashchange",route);
+
+  // notification
+  function notify(t){
+    $("#ttext").textContent=t;$("#toast").classList.remove("hide");
+    clearTimeout(toastT);toastT=setTimeout(function(){$("#toast").classList.add("hide")},9000);
+  }
+  $("#tclose").addEventListener("click",function(){$("#toast").classList.add("hide")});
+
+  // clock
+  function tick(){var d=new Date();$("#clock").textContent=d.toTimeString().slice(0,8)}
+  setInterval(tick,1000);tick();
+
+  // community board (shared)
+  function boardMsg(m,who){
+    var d=document.createElement("div");d.className="msg";
+    d.appendChild(document.createTextNode('"'+m+'"'));
+    var s=document.createElement("div");s.className="small";s.textContent="// "+who;d.appendChild(s);
+    $("#msgs").appendChild(d);
+  }
+  if(RT)RT.ref("board").limitToLast(50).on("child_added",function(s){var v=s.val()||{};boardMsg(String(v.m||"").slice(0,240),"Visitor "+String(v.v||"V-????")+", "+new Date(ts2(v.ts)).toISOString().slice(0,10))},function(){});
+  $("#mform").addEventListener("submit",function(e){
+    e.preventDefault();var t=$("#mtext").value.trim().slice(0,240);if(!t)return;
+    if(RT)RT.ref("board").push({m:t,v:vid,ts:TS}).catch(function(){});
+    else boardMsg(t,VNAME+", just now");
+    $("#mtext").value="";addLog("posted a message");
+  });
+
+  // contact (shared: shows up in the archive for everyone who opens it)
+  $("#cform").addEventListener("submit",function(e){
+    e.preventDefault();var c=$("#cdone"),m=$("#cmsg").value.trim().slice(0,1000),how=$("#cway").value.trim().slice(0,120);if(!m)return;
+    var t=new Date().toISOString().slice(0,16).replace("T"," ");
+    if(RT)RT.ref("contact").push({m:m,how:how,t:t,v:vid,ts:TS}).catch(function(){});
+    else{real.unshift({id:"MSG-"+vid.slice(2),t:t,m:m,how:how});if(open)renderVault()}
+    c.textContent="Message received. Reference MSG-"+vid.slice(2)+". We will be in touch.";
+    c.classList.remove("hide");$("#cmsg").value="";$("#cway").value="";addLog("inquiry filed");
+  });
+
+  // 1 PETER 5:8 and the open chat (shared)
+  var PAL=["#ff8a1f","#3de0e8","#ffd24a","#7dff8a","#c58bff","#ff6fa8","#ffffff","#8fb4ff"],me={c:PAL[1]},curChat=null,unsubM=null,chatsOn=false,lastSend=0;
+  try{var sv=JSON.parse(localStorage.getItem("yas2_chat")||"null");if(sv&&/^#[0-9a-f]{6}$/i.test(sv.c))me.c=sv.c}catch(e){}
+  $("#cvname").textContent=VNAME;
+  function showPet(){$("#petlink").classList.remove("hide")}
+  $("#leo").addEventListener("click",function(){showPet();addLog("index entry unlocked");try{sessionStorage.setItem("yas2_pet","1")}catch(e){}});
+
+  // chat storage: Firebase when set up, otherwise this tab only
+  var local={chats:{},msgs:{}},lsubs=[];
+  function lfire(){lsubs.slice().forEach(function(f){f()})}
+  var chatAPI={
+    chats:function(cb){
+      if(RT){RT.ref("chats").limitToLast(100).on("value",function(s){var a=[];s.forEach(function(c){var v=c.val()||{};a.push({id:c.key,n:String(v.n||"").slice(0,40),ts:ts2(v.ts)})});cb(a.sort(function(x,y){return y.ts-x.ts}))},function(){});return}
+      var f=function(){cb(Object.keys(local.chats).map(function(k){return{id:k,n:local.chats[k].n,ts:local.chats[k].ts}}).sort(function(x,y){return y.ts-x.ts}))};lsubs.push(f);f();
+    },
+    msgs:function(id,cb){
+      if(RT){var r=RT.ref("msgs/"+id).limitToLast(200),h=r.on("value",function(s){var a=[];s.forEach(function(c){a.push(c.val()||{})});cb(a)},function(){});return function(){r.off("value",h)}}
+      var f=function(){cb((local.msgs[id]||[]).slice(-200))};lsubs.push(f);f();return function(){lsubs=lsubs.filter(function(x){return x!==f})};
+    },
+    newChat:function(id,n){
+      if(RT)return RT.ref("chats/"+id).set({n:n,by:vid,ts:TS});
+      local.chats[id]={n:n,ts:Date.now()};lfire();return Promise.resolve();
+    },
+    send:function(id,m){
+      if(RT)return RT.ref("msgs/"+id).push({v:vid,c:me.c,m:m,ts:TS});
+      (local.msgs[id]=local.msgs[id]||[]).push({v:vid,c:me.c,m:m,ts:Date.now()});lfire();return Promise.resolve();
+    }
+  };
+  function renderChats(arr){
+    var l=$("#clist");l.textContent="";
+    if(!arr.length){l.textContent="No chats yet. Start one.";return}
+    arr.forEach(function(c){
+      var b=document.createElement("button");b.type="button";b.textContent=c.n||"untitled";b.dataset.id=c.id;
+      b.setAttribute("aria-pressed",c.id===curChat?"true":"false");
+      b.addEventListener("click",function(){openRoom(c.id,c.n)});l.appendChild(b);
+    });
+  }
+  function openRoom(id,name){
+    if(typeof unsubM==="function"){try{unsubM()}catch(e){}}unsubM=null;
+    curChat=id;$("#ctitle").textContent="// "+name;$("#csend").classList.remove("hide");$("#cmsgs").textContent="";
+    document.querySelectorAll("#clist button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.id===id?"true":"false")});
+    addLog("joined a chat");
+    unsubM=chatAPI.msgs(id,function(list){
+      var box=$("#cmsgs"),stick=box.scrollHeight-box.scrollTop-box.clientHeight<60;box.textContent="";
+      list.forEach(function(v){
+        var d=document.createElement("div"),n=document.createElement("b"),t=document.createElement("span");
+        n.textContent="Visitor "+String(v.v||"V-????").slice(0,6)+": ";n.style.color=/^#[0-9a-f]{6}$/i.test(v.c)?v.c:"#ffffff";
+        t.textContent=String(v.m||"").slice(0,400);d.appendChild(n);d.appendChild(t);box.appendChild(d);
+      });
+      if(stick)box.scrollTop=box.scrollHeight;
+    });
+  }
+  function startChat(){
+    $("#cprof").classList.add("hide");$("#cmain").classList.remove("hide");
+    $("#cme").textContent=VNAME;$("#cme").style.color=me.c;
+    if(chatsOn)return;chatsOn=true;
+    chatAPI.chats(renderChats);
+  }
+  function openChat(){
+    $("#verse").classList.add("hide");$("#chat").classList.remove("hide");
+    try{sessionStorage.setItem("yas2_chat_open","1")}catch(e){}
+    addLog("channel opened");$("#petlink").textContent="THE FLOCK";
+    var saved=null;try{saved=localStorage.getItem("yas2_chat")}catch(e){}
+    if(saved)startChat();
+  }
+  $("#lion").addEventListener("click",openChat);
+  try{PAL.forEach(function(col){
+    var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=col;b.dataset.c=col;
+    b.setAttribute("aria-label","Colour "+col);b.setAttribute("aria-pressed",col===me.c?"true":"false");
+    b.addEventListener("click",function(){me.c=col;document.querySelectorAll(".sw").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.c===col?"true":"false")})});
+    $("#cswatch").appendChild(b);
+  });}catch(x){}
+  $("#cprofform").addEventListener("submit",function(e){
+    e.preventDefault();try{localStorage.setItem("yas2_chat",JSON.stringify({c:me.c}))}catch(x){}
+    startChat();
+  });
+  $("#cchange").addEventListener("click",function(){$("#cprof").classList.remove("hide")});
+  $("#cnewform").addEventListener("submit",function(e){
+    e.preventDefault();var n=$("#cnewname").value.trim().slice(0,40);if(!n)return;
+    var id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    chatAPI.newChat(id,n).catch(function(){$("#cnewname").placeholder="Could not start a chat"});
+    $("#cnewname").value="";openRoom(id,n);addLog("chat started");
+  });
+  $("#csend").addEventListener("submit",function(e){
+    e.preventDefault();var t=$("#ctext").value.trim(),now=Date.now();
+    if(!t||!curChat||now-lastSend<700)return;lastSend=now;$("#ctext").value="";
+    chatAPI.send(curChat,t.slice(0,400)).catch(function(){$("#ctitle").textContent="// message not sent"});
+  });
+  try{if(sessionStorage.getItem("yas2_pet")){showPet();route()}if(sessionStorage.getItem("yas2_chat_open"))openChat()}catch(e){}
+
+  // secret: press Domoe S. Furlong's name 3 times
+  var taps=0,tt;
+  function showArc(){$("#arclink").classList.remove("hide")}
+  $("#domoe").addEventListener("click",function(){
+    taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},1500);
+    if(taps>=3){taps=0;showArc();addLog("index entry unlocked");try{sessionStorage.setItem("yas2_arc","1")}catch(e){}}
+  });
+  try{if(sessionStorage.getItem("yas2_arc")){showArc();route()}}catch(e){}
+
+  // archived sessions library
+  var sess=[
+    {t:"EXPEDITIONER PROJECT // CELL 023",w:"02:35 AM",b:`[[EXPEDITIONER PROJECT]]
+Time: 02:35 AM
+--CELL 023--
+"I was told this was a routine examination. They said I'd be monitored for a few hours, that there was nothing to worry about. But something has gone wrong. I don't know what happened to the other subjects. I heard screaming from the room next to mine earlier, and then everything went quiet."
+
+--[[ Note From Beholder: Dessa M. Edusa
+
+I'm.. not sure what happened to this one...
+They're ... awfully disfigured.
+I feel sicker.
+
+--[[ Note From Bernard Pennens
+
+it was a very interesting sight too, smelled cooked.`},
+    {t:"EXPEDITIONER PROJECT // CELL 019",w:"03:10 AM",b:`[[EXPEDITIONER PROJECT]]
+Time: 03:10 AM
+--CELL 019--
+
+Door found open. Bed made. No sign of the subject.
+The intake wristband was left folded on the pillow.
+
+--[[ Note From Beholder: Dessa M. Edusa
+
+I checked the corridor twice. Nobody signed them out.
+
+--[[ Note From Bernard Pennens
+
+they will turn up. they always do.`},
+    {t:"LISTENING HOUR // HALL B",w:"21:10",b:`LISTENING HOUR // HALL B
+Time: 21:10
+
+Volunteer: You came back. That's good.
+Visitor: I come back every night. I sign a different name each time.
+Volunteer: Why?
+Visitor: Because you always greet me by the first one.`},
+    {t:"VOLUNTEER MEETING // MINUTES",w:"23:50",b:`VOLUNTEER MEETING // MINUTES
+Time: 23:50
+
+- Attendance is down. Domoe asks that evening shifts be doubled.
+- Alyssa reports two visitors asking after people who "left the programme."
+- Leonidas asks that the follow-up notes room stay closed until further notice.
+- Gohan will redraw the referral slips. Do not give out the old ones.
+- Action: nobody mentions the east corridor to new volunteers.`},
+    {t:"SESSION 0417 // VISITOR RECORDING",w:"04:12 AM",b:`SESSION 0417
+Time: 04:12 AM
+
+"I keep hearing someone counting. It comes through the vent above my bed. It gets to twenty-three and starts again."
+
+--[[ Note From Beholder: Dessa M. Edusa
+
+There is no vent in that room.`},
+    {t:"RECOVERED CONVERSATION // SF & LG",w:"RECOVERED",b:`RECOVERED CONVERSATION.
+--------------------------------------------
+[Session start. . .]
+SF: Good afternoon, Leonidas.
+LG: How is the lotus doing?
+SF: She left an offspring.
+
+[pause from LG...]
+
+LG: Just dump it away with the rest of 'em.
+SF: I'm asking you to give this one a chance.
+LG: I never asked you to be ethical.
+SF: Wh- What? What do you mean by th-
+
+[SF gets interrupted.]
+
+LG: Nevermind.
+SF: What?
+LG: Keep it.
+
+[LG hangs up.]`},
+    {p:"ALICE",t:"RECOVERED CONVERSATION // BP & LG",w:"RECOVERED",b:`RECOVERED CONVERSATION.
+--------------------------------------------
+[Session start. . .]
+BP: I just want to know, sir.
+BP: What are you, really?
+LG: ...
+BP: You- You are terribly unethical.
+BP: Your last project killed innocents!
+BP: What did those children do to you?
+LG: It helped funded our other projects.
+BP: WHAT IS THE MATTER WITH YOU!?
+BP: YOU STATED THAT WATER ISN'T A HUMAN RI-
+LG: Eh...
+BP: You let an old man starve infront of his children.
+LG: So?
+BP: You forced him to smash the younger one's head in.
+LG: Don't waste my time, lol.
+[LG hangs up.]`},
+    {p:"DOE",t:"EXPEDITIONER PROJECT // CELL 054",w:"02:17 AM",b:`[[EXPEDITIONER PROJECT]]
+Time: 02:17 AM
+--CELL 054--
+"Hello? Is anyone there? Please, I need someone to answer me. I don't know if this recording is actually going through. I've been pressing the emergency call button for the past ten minutes, but nobody has responded. The lights in this room keep flickering, and I can hear something moving outside the observation window. My skin is melting onto the floor. I'll try to get up."
+
+--[[ Note From Beholder: Dessa M. Edusa
+
+What was left of Lacey Grace, was just her spine and internal viscera, she
+melted onto the floor, after experiment. I feel sick to my stomach just seeing this.
+...It seems very familiar. For some reason...
+
+--[[ Note From Research Head.
+
+Lets not try to disappoint Leonidas now.`},
+    {p:"SAMSON",t:"EXPEDITIONER PROJECT // BREAKROOM",w:"07:02 AM",b:`[[EXPEDITIONER PROJECT]]
+Time: 07:02 AM
+--BREAKROOM--
+
+-- GOHAN
+
+" uhhh, has leonidas tried experimenting with his... Old project, lotus? "
+
+-- SAMSON
+
+" Not, yet. Actually lotus was able to produce living organisms. "
+" Even made an expanding superorganism.. "
+
+-- GOHAN
+
+" a wha- now? "
+
+-- SAMSON
+
+"an anomalous, multicellular superorganism exhibiting characteristics of parasitism, mutualistic symbiosis, and distributed biological intelligence,
+it mimics human flesh."
+
+"I... don't like what Leonidas is thinking about that though."`}
+  ];
+  var unl={};
+  function askPass(i,btn){
+    var b=$("#sbody");b.textContent="";
+    var f=document.createElement("form"),l=document.createElement("div"),inp=document.createElement("input"),er=document.createElement("div"),sb=document.createElement("button");
+    l.textContent="RESTRICTED RECORD. ENTER PASSWORD.";
+    inp.type="password";inp.maxLength=16;inp.autocomplete="off";inp.setAttribute("aria-label","Password");
+    sb.type="submit";sb.className="btn t";sb.textContent="UNLOCK";er.className="red small";
+    f.appendChild(l);f.appendChild(inp);f.appendChild(sb);f.appendChild(er);
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(inp.value.trim().toUpperCase()===sess[i].p){unl[i]=1;sess[i].sm.textContent=sess[i].w+" | UNLOCKED";openSess(i,btn)}
+      else{er.textContent="ACCESS DENIED. ATTEMPT RECORDED.";inp.value="";addLog("session record "+(i+1)+" authorization failed")}
+    });
+    b.appendChild(f);inp.focus();
+    document.querySelectorAll(".sitem").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");
+  }
+  function openSess(i,btn){
+    if(sess[i].p&&!unl[i]){askPass(i,btn);return}
+    var b=$("#sbody");b.textContent="";
+    sess[i].b.split("\n").forEach(function(ln){
+      var s=document.createElement("div");s.textContent=ln||"\u00a0";
+      if(ln.indexOf("--[[ Note")===0)s.className="nt";
+      b.appendChild(s);
+    });
+    document.querySelectorAll(".sitem").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");addLog("opened session record "+(i+1));
+  }
+  try{JSON.parse($("#sdata").textContent).forEach(function(x){sess.push(x)})}catch(e){}
+  sess.forEach(function(s,i){
+    var bt=document.createElement("button");bt.type="button";bt.className="sitem";
+    bt.textContent=s.t;var sm=document.createElement("small");sm.textContent=s.w+(s.p?" | LOCKED":"");s.sm=sm;bt.appendChild(sm);
+    bt.addEventListener("click",function(){openSess(i,bt)});$("#slist").appendChild(bt);
+  });
+  function panel(which){
+    $("#vmain").classList.toggle("hide",which!=="m");$("#slib").classList.toggle("hide",which!=="s");$("#ilib").classList.toggle("hide",which!=="i");
+  }
+  $("#msgbtn").addEventListener("click",function(){panel("m")});
+  $("#sesbtn").addEventListener("click",function(){panel("s");addLog("opened session library")});
+
+  // archived images: listed in the "lore" block near the bottom of this file.
+  // Upload the image files to Neocities and point "img" at them (see the setup guide).
+  var lore=[],unlI={};
+  try{lore=JSON.parse($("#lore").textContent)||[]}catch(e){}
+  function tag(i){return "IMG-"+String(i+1).padStart(3,"0")}
+  function renderGal(){
+    var g=$("#igrid");g.textContent="";
+    if(!lore.length){var e=document.createElement("p");e.className="small";e.textContent="No images have been archived yet.";g.appendChild(e);return}
+    lore.forEach(function(it,i){
+      var b=document.createElement("button");b.type="button";b.className="icard";
+      if(it.p&&!unlI[i]){var l=document.createElement("div");l.className="ilock";l.textContent="LOCKED";b.appendChild(l)}
+      else{var im=document.createElement("img");im.src=it.img;im.alt=it.d||"Archived image";im.loading="lazy";b.appendChild(im)}
+      b.appendChild(document.createTextNode(tag(i)));
+      b.addEventListener("click",function(){openImg(i)});g.appendChild(b);
+    });
+  }
+  function openImg(i){
+    var it=lore[i],b=$("#ibody");b.classList.remove("hide");b.textContent="";
+    document.querySelectorAll(".icard").forEach(function(x,k){x.setAttribute("aria-pressed",k===i?"true":"false")});
+    if(it.p&&!unlI[i]){
+      var f=document.createElement("form"),l=document.createElement("div"),inp=document.createElement("input"),er=document.createElement("div"),sb=document.createElement("button");
+      l.textContent="RESTRICTED IMAGE. ENTER PASSWORD.";inp.type="password";inp.maxLength=24;inp.autocomplete="off";inp.setAttribute("aria-label","Password");
+      sb.type="submit";sb.className="btn t";sb.textContent="UNLOCK";er.className="red small";
+      f.appendChild(l);f.appendChild(inp);f.appendChild(sb);f.appendChild(er);
+      f.addEventListener("submit",function(e){
+        e.preventDefault();
+        if(inp.value.trim().toUpperCase()===String(it.p).toUpperCase()){unlI[i]=1;renderGal();openImg(i);addLog("image record "+(i+1)+" unlocked")}
+        else{er.textContent="ACCESS DENIED. ATTEMPT RECORDED.";inp.value="";addLog("image authorization failed")}
+      });
+      b.appendChild(f);inp.focus();return;
+    }
+    var im=document.createElement("img");im.src=it.img;im.alt=it.d||"Archived image";b.appendChild(im);
+    var d=document.createElement("div");d.style.whiteSpace="pre-wrap";d.textContent=it.d||"No description.";b.appendChild(d);
+    var m=document.createElement("div");m.className="small";m.textContent="// "+tag(i)+(it.ts?" | archived "+it.ts:"");b.appendChild(m);
+    addLog("opened image record "+(i+1));
+  }
+  $("#imgbtn").addEventListener("click",function(){panel("i");renderGal();addLog("opened image archive")});
+
+  // archives: password gate + messages
+  var open=false,real=[];
+  var mock=[
+    {id:"MSG-0412",t:"2019-11-03 21:14",m:"I don't know who to talk to. I came by on Tuesday and someone already knew my sister's name. I never told anyone here.",how:""},
+    {id:"MSG-0388",t:"2019-10-19 08:02",m:"Thank you for the referral slip. I got the room. Please stop calling the old number.",how:"leave a note at the hall"},
+    {id:"MSG-0351",t:"2019-09-27 23:40",m:"Is it true you keep the intake files forever? I would like mine removed.",how:""},
+    {id:"MSG-0297",t:"2019-08-11 16:55",m:"My brother signed in last spring and never came home. Your log says he left. Who walked him out?",how:"evenings, any name"},
+    {id:"MSG-0264",t:"2019-07-30 12:21",m:"Just wanted to say it helped. Tell Dessa hello from me.",how:""},
+    {id:"MSG-0203",t:"2019-06-02 19:08",m:"Why does your visitor list have my name from before I ever came here?",how:""}
+  ];
+  function renderVault(){
+    var l=$("#vlist");l.textContent="";
+    real.concat(mock).forEach(function(x){
+      var d=document.createElement("div"),p=document.createElement("div"),s=document.createElement("div");
+      d.className="msg";p.textContent=x.m;s.className="small";
+      s.textContent="// "+x.id+" | "+x.t+(x.how?" | reach via: "+x.how:"");
+      d.appendChild(p);d.appendChild(s);l.appendChild(d);
+    });
+  }
+  $("#vform").addEventListener("submit",function(e){
+    e.preventDefault();var v=$("#vpass").value.trim().toUpperCase();$("#vpass").value="";
+    if(v==="LDAGD"){open=true;$("#vlock").classList.add("hide");$("#vopen").classList.remove("hide");$("#verr").textContent="";renderVault();addLog("archive opened")}
+    else{$("#verr").textContent="AUTHORIZATION DENIED. ATTEMPT RECORDED.";addLog("archive authorization failed")}
+  });
+  if(RT)RT.ref("contact").limitToLast(100).on("value",function(s){
+    var a=[];
+    s.forEach(function(c){var v=c.val()||{};a.push({id:"MSG-"+String(v.v||"V-????").slice(2,6),t:String(v.t||""),m:String(v.m||""),how:v.how?String(v.how):""})});
+    real=a.reverse();if(open)renderVault();
+  },function(){});
+})();
+</script></body></html>
